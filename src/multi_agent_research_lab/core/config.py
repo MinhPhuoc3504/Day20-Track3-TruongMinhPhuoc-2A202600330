@@ -3,6 +3,8 @@
 Keep config small and explicit. Do not read environment variables directly in agents.
 """
 
+from __future__ import annotations
+
 from functools import lru_cache
 
 from pydantic import Field
@@ -17,7 +19,17 @@ class Settings(BaseSettings):
     app_env: str = Field(default="local", validation_alias="APP_ENV")
     log_level: str = Field(default="INFO", validation_alias="LOG_LEVEL")
 
-    openai_api_key: str | None = Field(default=None, validation_alias="OPENAI_API_KEY")
+    # Anthropic settings (primary LLM provider)
+    anthropic_auth_token: str | None = Field(default=None, validation_alias="ANTHROPIC_AUTH_TOKEN")
+    anthropic_base_url: str | None = Field(default=None, validation_alias="ANTHROPIC_BASE_URL")
+    anthropic_default_haiku_model: str = Field(
+        default="claude-haiku-4.5", validation_alias="ANTHROPIC_DEFAULT_HAIKU_MODEL"
+    )
+    anthropic_default_sonnet_model: str = Field(
+        default="claude-sonnet-4.6", validation_alias="ANTHROPIC_DEFAULT_SONNET_MODEL"
+    )
+
+    # Keep openai_model field for config compatibility (maps to anthropic haiku by default)
     openai_model: str = Field(default="gpt-4o-mini", validation_alias="OPENAI_MODEL")
 
     langsmith_api_key: str | None = Field(default=None, validation_alias="LANGSMITH_API_KEY")

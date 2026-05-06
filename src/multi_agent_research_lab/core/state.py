@@ -3,6 +3,8 @@
 Students should extend this file when adding new agents, outputs, or evaluation metrics.
 """
 
+from __future__ import annotations
+
 from typing import Any
 
 from pydantic import BaseModel, Field
